@@ -587,7 +587,8 @@ Bool MapCache::loadUserMaps()
 		{
 			AsciiString endingStr;
 			AsciiString fname = s+1;
-			for (Int i=0; i<strlen(mapExtension); ++i)
+			Int mapExtLen = strlen(mapExtension);
+			for (Int i=0; i<mapExtLen; ++i)
 				fname.removeLastChar();
 
 #ifdef _WIN32

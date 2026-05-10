@@ -95,9 +95,13 @@ void main(void)
 	while (1)
 	{
 		printf ("Enter a string to encrypt:");
-		gets(Input_String);
+		if (fgets(Input_String, sizeof(Input_String), stdin) == NULL) {
+			break;
+		}
+		// Remove newline character if present
+		Input_String[strcspn(Input_String, "\n")] = 0;
 		printf("\nString enterred was: %s", Input_String);
-		new_string = encrypt(Input_String, "ab");
+		new_string = EncryptString(Input_String);
 		printf("\nEncrypted string is: %s", new_string);
 	}
 }
