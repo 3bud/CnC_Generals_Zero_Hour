@@ -904,7 +904,8 @@ Bool LadderPreferences::loadProfile( Int profileID )
 			continue;
 
 		p.port = atoi( ptr + 1 );
-		for (Int i=0; i<strlen(ptr); ++i)
+		Int ptrLen = strlen(ptr);
+		for (Int i=0; i<ptrLen; ++i)
 		{
 			ladName.removeLastChar();
 		}
@@ -916,7 +917,8 @@ Bool LadderPreferences::loadProfile( Int profileID )
 			continue;
 
 		p.lastPlayDate = atoi( ptr + 1 );
-		for (int i=0; i<strlen(ptr); ++i)
+		ptrLen = strlen(ptr);
+		for (int i=0; i<ptrLen; ++i)
 		{
 			ladData.removeLastChar();
 		}

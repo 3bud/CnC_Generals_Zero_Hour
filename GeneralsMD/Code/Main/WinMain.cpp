@@ -34,6 +34,7 @@
 #define WIN32_LEAN_AND_MEAN  // only bare bones windows stuff wanted
 #include <windows.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <crtdbg.h>
 #include <eh.h>
 #include <ole2.h>
@@ -936,9 +937,7 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 			// check both localized directory and root dir
 		char filePath[_MAX_PATH];
 		char *fileName = "Install_Final.bmp";
-		static const char *localizedPathFormat = "Data/%s/";
-		sprintf(filePath,localizedPathFormat, GetRegistryLanguage().str());
-		strcat( filePath, fileName );
+		snprintf(filePath, sizeof(filePath), "Data/%s/%s", GetRegistryLanguage().str(), fileName);
 		FILE *fileImage = fopen(filePath, "r");
 		if (fileImage) {
 			fclose(fileImage);
